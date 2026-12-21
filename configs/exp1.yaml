@@ -1,0 +1,63 @@
+experiment:
+  id: exp1
+  name: baseline_gan_reproduction
+  student: Asel Ysmanova
+  scheduled_date: "2026-12-14"
+
+dataset:
+  name: MNIST
+  training_samples: 60000
+  testing_samples: 10000
+  validation_split: null
+  image_size: [28, 28]
+  channels: 1
+  num_classes: 10
+  normalization_mean: 0.5
+  normalization_std: 0.5
+
+model:
+  type: vanilla_gan
+  latent_dim: 100
+  generator_layers: [256, 512, 1024, 784]
+  discriminator_layers: [512, 256, 1]
+  activation: LeakyReLU
+  negative_slope: 0.2
+  generator_output: Tanh
+  discriminator_output: Sigmoid
+
+training:
+  epochs: 10
+  batch_size: 128
+  learning_rate: 0.0002
+  optimizer: Adam
+  betas: [0.5, 0.999]
+  loss_function: BCELoss
+  shuffle: true
+  drop_last: true
+
+reproducibility:
+  baseline_seed: 42
+  additional_seeds: [123, 2026]
+
+evaluation:
+  metrics:
+    - generator_loss
+    - discriminator_loss
+    - visual_sample_diversity
+    - digit_class_coverage
+    - generated_class_distribution
+
+  fixed_noise_samples: 64
+  visualization_epochs: [0, 1, 5, 10]
+
+output:
+  directory: results/exp1
+  save_loss_curves: true
+  save_generated_samples: true
+  save_model_checkpoint: true
+
+environment:
+  language: Python
+  framework: PyTorch
+  platform: Google Colab
+  preferred_device: GPU
